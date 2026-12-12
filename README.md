@@ -19,6 +19,15 @@ Es un único archivo, `index.html`. Basta con abrirlo en el navegador del móvil
 - Dentro de Claude se publica como artefacto y guarda los datos en su base de datos.
 - Fuera de Claude guarda los datos en el `localStorage` del navegador (clave `misiones-v1`).
 
+## Instalarla como app
+
+La web es instalable (PWA) y funciona sin conexión.
+
+- **Android (Chrome):** abre la web, menú ⋮ y "Instalar aplicación".
+- **iPad o iPhone (Safari):** botón Compartir y "Añadir a pantalla de inicio".
+
+Si antes se añadió como acceso directo, conviene borrarlo primero de la pantalla de inicio.
+
 ## Capturas
 
 | Inicio | Calendario | Tienda |
