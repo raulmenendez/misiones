@@ -202,9 +202,9 @@ const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const SL=[{k:'manana',n:'Mañana',c:'#ffb020',g:'¡Arranca el motor!'},{k:'tarde',n:'Tarde',c:'#22e4ff',g:'Segunda ronda'},{k:'noche',n:'Noche',c:'#b06bff',g:'Última vuelta del día'}];
 const DOW=['L','M','X','J','V','S','D'];
 const LAB=['Lu','Ma','Mi','Ju','Vi','Sá','Do'];
-const WK=[0,1,2,3,4], ALL=[0,1,2,3,4,5,6];
+const WK=[0,1,2,3,4],NOMI=[0,1,3,4], ALL=[0,1,2,3,4,5,6];
 const HW={tarde:'17:00',noche:'20:30'},HF={tarde:'14:00',noche:'20:30'};
-const DEF={v:2,nombre:'',bonus:2,porNivel:25,sorpresa:20,horasDia:[HW,HW,HW,HW,HW,HF,HF],
+const DEF={v:3,nombre:'',bonus:2,porNivel:25,sorpresa:20,horasDia:[HW,HW,HW,HW,HW,HF,HF],
  tasks:[
   {id:'a1',n:'Levantarse a la primera con el despertador',s:'manana',e:1,p:'Empezar sin prisas te deja tiempo para desayunar y llegar tranquilo.',i:'cama',h:'07:30',d:WK},
   {id:'a2',n:'Hacer la cama y abrir la ventana',s:'manana',e:0,p:'Ventilar renueva el aire y un cuarto ordenado ayuda a pensar con claridad.',i:'cama',h:'07:45',d:ALL},
@@ -213,10 +213,15 @@ const DEF={v:2,nombre:'',bonus:2,porNivel:25,sorpresa:20,horasDia:[HW,HW,HW,HW,H
   {id:'a5',n:'Ordenar la habitación a fondo',s:'manana',e:3,p:'Encontrar tus cosas a la primera te ahorra tiempo y agobios.',i:'juguetes',h:'11:00',d:[5]},
   {id:'a6',n:'Ayudar en la limpieza de casa (aspirar o baño)',s:'manana',e:4,p:'La casa es de todos: si la cuidamos entre todos, queda más tiempo libre.',i:'mesa',h:'12:00',d:[5]},
   {id:'a7',n:'Poner una lavadora y tender la ropa',s:'manana',e:3,p:'Saber cuidar tu ropa es algo que vas a usar toda la vida.',i:'ropa',h:'12:00',d:[6]},
-  {id:'b9',n:'Ponerse el pijama o ropa cómoda',s:'tarde',e:0,p:'Cambiarte al llegar te ayuda a desconectar del cole y mantiene limpia la ropa de calle.',i:'ropa',h:'17:15',d:WK},
-  {id:'b0',n:'Lavarse bien las manos',s:'tarde',e:0,p:'Lavarte las manos al llegar a casa elimina gérmenes y evita catarros y otras enfermedades.',i:'ducha',h:'17:20',d:WK},
-  {id:'b1',n:'Merendar y recoger lo que use',s:'tarde',e:1,p:'Recargar energía te ayuda a estudiar mejor por la tarde.',i:'comida',h:'17:45',d:WK},
-  {id:'b2',n:'Repasar las tareas escolares (sin móvil)',s:'tarde',e:4,p:'Repasar cada día fija lo aprendido y evita agobios antes de los exámenes.',i:'lapiz',h:'18:30',d:WK},
+  {id:'b9',n:'Ponerse el pijama o ropa cómoda',s:'tarde',e:0,p:'Cambiarte al llegar te ayuda a desconectar del cole y mantiene limpia la ropa de calle.',i:'ropa',h:'17:15',d:NOMI},
+  {id:'b0',n:'Lavarse bien las manos',s:'tarde',e:0,p:'Lavarte las manos al llegar a casa elimina gérmenes y evita catarros y otras enfermedades.',i:'ducha',h:'17:20',d:NOMI},
+  {id:'b1',n:'Merendar y recoger lo que use',s:'tarde',e:1,p:'Recargar energía te ayuda a estudiar mejor por la tarde.',i:'comida',h:'17:45',d:NOMI},
+  {id:'b2',n:'Repasar las tareas escolares (sin móvil)',s:'tarde',e:4,p:'Repasar cada día fija lo aprendido y evita agobios antes de los exámenes.',i:'lapiz',h:'18:30',d:NOMI},
+  {id:'f1',n:'Entreno de fútbol (con la bolsa preparada)',s:'tarde',e:2,p:'El deporte en equipo te pone en forma y enseña a esforzarte y a colaborar con los demás.',i:'balon',h:'17:00',d:[2]},
+  {id:'w9',n:'Ponerse el pijama o ropa cómoda',s:'tarde',e:0,p:'Cambiarte al llegar te ayuda a desconectar del cole y mantiene limpia la ropa de calle.',i:'ropa',h:'19:00',d:[2]},
+  {id:'w0',n:'Lavarse bien las manos',s:'tarde',e:0,p:'Lavarte las manos al llegar a casa elimina gérmenes y evita catarros y otras enfermedades.',i:'ducha',h:'19:05',d:[2]},
+  {id:'w1',n:'Merendar y recoger lo que use',s:'tarde',e:1,p:'Recargar energía te ayuda a estudiar mejor por la tarde.',i:'comida',h:'19:15',d:[2]},
+  {id:'w2',n:'Repasar las tareas escolares (sin móvil)',s:'tarde',e:4,p:'Repasar cada día fija lo aprendido y evita agobios antes de los exámenes.',i:'lapiz',h:'19:45',d:[2]},
   {id:'b4',n:'Leer 30 minutos',s:'tarde',e:2,p:'Leer mejora tu vocabulario y tu concentración, y te lleva a otros mundos.',i:'libro',h:'18:30',d:ALL},
   {id:'b5',n:'Deporte o entrenamiento',s:'tarde',e:2,p:'Moverte fortalece el corazón y los músculos, y mejora el sueño y el humor.',i:'balon',h:'18:00',d:[1,3]},
   {id:'b6',n:'Sacar la basura y el reciclaje',s:'tarde',e:2,p:'Reciclar cuida el planeta y mantiene la casa limpia y sin olores.',i:'juguetes',h:'19:30',d:[0,2,4]},
@@ -236,7 +241,11 @@ function mig2(c){c.v=2;const D=id=>clone(DEF.tasks.find(x=>x.id===id));
  c.tasks=c.tasks.filter(t=>t.id!=='b3');
  const i=c.tasks.findIndex(t=>t.id==='b1');['b9','b0'].forEach(id=>{if(!c.tasks.some(t=>t.id===id))c.tasks.splice(i<0?c.tasks.length:i,0,D(id))});
  for(const id of['b1','b2']){const k=c.tasks.findIndex(t=>t.id===id);if(k<0)c.tasks.push(D(id));else c.tasks[k]={...c.tasks[k],...D(id),e:id==='b1'?c.tasks[k].e:D(id).e}}}
-function fix(c){const v0=c.v||0;c={...clone(DEF),...c};if(!Array.isArray(c.horasDia)||c.horasDia.length!==7){const o=c.horas;c.horasDia=o?Array(7).fill(0).map(()=>({tarde:pad(o.tarde)+':00',noche:pad(o.noche)+':00'})):clone(DEF.horasDia)}delete c.horas;if(v0<2)mig2(c);c.tasks.forEach(t=>{if(t.p==null){const o=DEF.tasks.find(x=>x.id===t.id);t.p=o?o.p:''}});return c}
+// v3: el miércoles hay entreno a las 17:00 y la rutina de llegar a casa pasa a las 19:00
+function mig3(c){c.v=3;const D=id=>clone(DEF.tasks.find(x=>x.id===id));
+ for(const id of['b9','b0','b1','b2']){const t=c.tasks.find(x=>x.id===id);if(t)t.d=(t.d||ALL).filter(j=>j!==2)}
+ for(const id of['f1','w9','w0','w1','w2'])if(!c.tasks.some(t=>t.id===id))c.tasks.push(D(id))}
+function fix(c){const v0=c.v||0;c={...clone(DEF),...c};if(!Array.isArray(c.horasDia)||c.horasDia.length!==7){const o=c.horas;c.horasDia=o?Array(7).fill(0).map(()=>({tarde:pad(o.tarde)+':00',noche:pad(o.noche)+':00'})):clone(DEF.horasDia)}delete c.horas;if(v0<2)mig2(c);if(v0<3)mig3(c);c.tasks.forEach(t=>{if(t.p==null){const o=DEF.tasks.find(x=>x.id===t.id);t.p=o?o.p:''}});return c}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
