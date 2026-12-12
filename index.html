@@ -191,9 +191,10 @@ const ICONS={
  luna:'M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z',
  mesa:'M3 9h18M5 9v10M19 9v10M8 9V6h8v3',
  coche:'M3 16v-4l2-5h14l2 5v4zM3 16v2h3v-2M18 16v2h3v-2M7 13h.01M17 13h.01',
+ movil:'M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2',
  balon:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8l4 3-1.5 4.5h-5L8 11z'
 };
-const ICN={cama:'Cama',dientes:'Dientes',ropa:'Ropa',comida:'Comida',mochila:'Mochila',libro:'Libro',lapiz:'Deberes',juguetes:'Juguetes',ducha:'Ducha',luna:'Dormir',mesa:'Mesa',coche:'Coche',balon:'Deporte'};
+const ICN={cama:'Cama',dientes:'Dientes',ropa:'Ropa',comida:'Comida',mochila:'Mochila',libro:'Libro',lapiz:'Deberes',juguetes:'Juguetes',ducha:'Ducha',luna:'Dormir',mesa:'Mesa',coche:'Coche',balon:'Deporte',movil:'Móvil'};
 const FIRE='<svg viewBox="0 0 24 24"><path fill="#ff9b3d" stroke="#ffd9a8" stroke-width=".8" d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>';
 const BULB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>';
 const STAR='<svg viewBox="0 0 24 24"><path fill="#ffd21f" d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg>';
@@ -204,7 +205,7 @@ const DOW=['L','M','X','J','V','S','D'];
 const LAB=['Lu','Ma','Mi','Ju','Vi','Sá','Do'];
 const WK=[0,1,2,3,4],NOMI=[0,1,3,4], ALL=[0,1,2,3,4,5,6];
 const HW={tarde:'17:00',noche:'20:30'},HF={tarde:'14:00',noche:'20:30'};
-const DEF={v:3,nombre:'',bonus:2,porNivel:25,sorpresa:20,horasDia:[HW,HW,HW,HW,HW,HF,HF],
+const DEF={v:4,nombre:'',bonus:2,porNivel:25,sorpresa:20,horasDia:[HW,HW,HW,HW,HW,HF,HF],
  tasks:[
   {id:'a1',n:'Levantarse a la primera con el despertador',s:'manana',e:1,p:'Empezar sin prisas te deja tiempo para desayunar y llegar tranquilo.',i:'cama',h:'07:30',d:WK},
   {id:'a2',n:'Hacer la cama y abrir la ventana',s:'manana',e:0,p:'Ventilar renueva el aire y un cuarto ordenado ayuda a pensar con claridad.',i:'cama',h:'07:45',d:ALL},
@@ -230,8 +231,9 @@ const DEF={v:3,nombre:'',bonus:2,porNivel:25,sorpresa:20,horasDia:[HW,HW,HW,HW,H
   {id:'c1',n:'Poner y recoger la mesa de la cena',s:'noche',e:2,p:'En casa somos un equipo: colaborar hace que todo sea más fácil.',i:'mesa',h:'21:00',d:ALL},
   {id:'c2',n:'Ducha',s:'noche',e:0,p:'La ducha te limpia, te relaja y te ayuda a dormir mejor.',i:'ducha',h:'21:30',d:ALL},
   {id:'c3',n:'Mochila y ropa listas para mañana',s:'noche',e:2,p:'Por la mañana todo va más rápido y no se te olvida nada.',i:'mochila',h:'21:45',d:[0,1,2,3]},
-  {id:'c4',n:'Dejar el móvil cargando fuera del cuarto',s:'noche',e:2,p:'Sin pantallas en el cuarto te duermes antes y descansas mejor.',i:'luna',h:'22:00',d:[0,1,2,3,6]},
-  {id:'c5',n:'Dejar el móvil cargando fuera del cuarto',s:'noche',e:2,p:'Sin pantallas en el cuarto te duermes antes y descansas mejor.',i:'luna',h:'23:00',d:[4,5]},
+  {id:'m1',n:'Pantalla con cabeza: máximo 1 hora de móvil y dejarlo en su sitio',s:'tarde',e:3,p:'Descansas mejor, duermes más profundo y al día siguiente rindes más en clase y en el fútbol. Además te queda tiempo para lo que de verdad te gusta.',i:'movil',h:'20:00',d:WK},
+  {id:'c4',n:'Dejar el móvil cargando fuera del cuarto',s:'noche',e:2,p:'Sin pantallas en el cuarto te duermes antes y descansas mejor.',i:'luna',h:'22:00',d:[6]},
+  {id:'c5',n:'Dejar el móvil cargando fuera del cuarto',s:'noche',e:2,p:'Sin pantallas en el cuarto te duermes antes y descansas mejor.',i:'luna',h:'23:00',d:[5]},
   {id:'c6',n:'Dientes y a la cama a su hora',s:'noche',e:0,p:'Lavarte los dientes evita caries y mal aliento; dormir bien te da energía y memoria.',i:'dientes',h:'22:30',d:ALL}],
  premios:[{id:'p1',n:'1 hora extra de videojuego',c:15},{id:'p2',n:'Elegir la cena del viernes',c:20},{id:'p3',n:'Acostarse 1 hora más tarde el sábado',c:30},{id:'p4',n:'Tarde de cine con amigos',c:60},{id:'p5',n:'Tarjeta regalo de 10 € para su juego',c:100}]};
 const hm=v=>{const[a,b]=String(v||'0:0').split(':').map(Number);return(a||0)*60+(b||0)};
@@ -245,7 +247,11 @@ function mig2(c){c.v=2;const D=id=>clone(DEF.tasks.find(x=>x.id===id));
 function mig3(c){c.v=3;const D=id=>clone(DEF.tasks.find(x=>x.id===id));
  for(const id of['b9','b0','b1','b2','b4']){const t=c.tasks.find(x=>x.id===id);if(t)t.d=(t.d||ALL).filter(j=>j!==2)}
  for(const id of['f1','w9','w0','w1','w2'])if(!c.tasks.some(t=>t.id===id))c.tasks.push(D(id))}
-function fix(c){const v0=c.v||0;c={...clone(DEF),...c};if(!Array.isArray(c.horasDia)||c.horasDia.length!==7){const o=c.horas;c.horasDia=o?Array(7).fill(0).map(()=>({tarde:pad(o.tarde)+':00',noche:pad(o.noche)+':00'})):clone(DEF.horasDia)}delete c.horas;if(v0<2)mig2(c);if(v0<3)mig3(c);c.tasks.forEach(t=>{if(t.p==null){const o=DEF.tasks.find(x=>x.id===t.id);t.p=o?o.p:''}});return c}
+// v4: entre semana, máximo 1 hora de móvil y guardarlo antes de las 20:00
+function mig4(c){c.v=4;if(!c.tasks.some(t=>t.id==='m1'))c.tasks.push(clone(DEF.tasks.find(x=>x.id==='m1')));
+ const cut=(id,ds)=>{const t=c.tasks.find(x=>x.id===id);if(t)t.d=(t.d||ALL).filter(j=>!ds.includes(j))};cut('c4',[0,1,2,3,4]);cut('c5',[0,1,2,3,4]);
+ c.tasks=c.tasks.filter(t=>!(t.id==='c4'||t.id==='c5')||(t.d||[]).length)}
+function fix(c){const v0=c.v||0;c={...clone(DEF),...c};if(!Array.isArray(c.horasDia)||c.horasDia.length!==7){const o=c.horas;c.horasDia=o?Array(7).fill(0).map(()=>({tarde:pad(o.tarde)+':00',noche:pad(o.noche)+':00'})):clone(DEF.horasDia)}delete c.horas;if(v0<2)mig2(c);if(v0<3)mig3(c);if(v0<4)mig4(c);c.tasks.forEach(t=>{if(t.p==null){const o=DEF.tasks.find(x=>x.id===t.id);t.p=o?o.p:''}});return c}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
