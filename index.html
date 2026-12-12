@@ -66,6 +66,11 @@ main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;a
 .task .ic{width:56px;height:56px;border-radius:14px;background:#0a0e2b;border:2px solid var(--slot);display:grid;place-items:center;color:var(--slot)}
 .task .ic svg{width:32px;height:32px}
 .task .hr{color:var(--mute);font-weight:700;font-size:14px}
+.task .why{display:block;color:var(--mute);font-size:14px;font-weight:500;line-height:1.35;margin-top:2px}
+.task .why b{color:var(--slot);font-weight:800}
+.task .hab{display:flex;align-items:center;gap:4px;font-weight:800;font-size:13px;color:#ff9b3d;border:2px solid #ff9b3d;border-radius:10px;padding:2px 8px;white-space:nowrap}
+.task .hab svg{width:18px;height:18px}
+.coin.fire{border-color:#ff9b3d;box-shadow:0 0 18px rgba(255,155,61,.45)}.coin.fire .big{color:#ff9b3d}
 .task h3{font-family:"Exo 2";font-weight:800;font-size:18px;line-height:1.2}
 .task .st{display:flex;align-items:center;gap:4px;font-family:"Russo One";font-size:22px;color:var(--gold)}
 .task .st svg{width:26px;height:26px}
@@ -92,8 +97,9 @@ dialog{background:var(--panel);color:var(--ink);border:2px solid var(--cyan);bor
 dialog::backdrop{background:rgba(5,7,25,.75)}
 dialog h2{font-size:24px;margin-bottom:12px}
 dialog input,dialog select{background:#0a0e2b;border:2px solid var(--line);border-radius:10px;padding:8px 10px;font-size:16px;min-height:44px;width:100%}
-.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) 70px minmax(0,120px) 44px;grid-template-areas:"nm s e h x" "d d d d d";gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) 70px minmax(0,120px) 44px;grid-template-areas:"nm s e h x" "p p p p p" "d d d d d";gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .row .nm{grid-area:nm}.row [data-f=s]{grid-area:s}.row [data-f=e]{grid-area:e}.row [data-f=h]{grid-area:h;padding:6px}.row .del{grid-area:x}
+.row [data-f=p]{grid-area:p;font-size:14px;min-height:38px}
 .row .days{grid-area:d;display:flex;gap:4px;flex-wrap:wrap}
 .days button{width:40px;height:36px;border-radius:8px;background:#0a0e2b;border:2px solid var(--line);font-weight:800;font-size:14px}
 .days button[aria-pressed=true]{background:var(--cyan);color:#0b0f2a;border-color:var(--cyan)}
@@ -113,7 +119,7 @@ dialog input,dialog select{background:#0a0e2b;border:2px solid var(--line);borde
 .sec{margin-top:18px;font-family:"Russo One";font-size:18px;color:var(--cyan)}
 .flds{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 label.f{font-size:13px;color:var(--mute);font-weight:700;display:grid;gap:4px}
-@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 60px;grid-template-areas:"nm nm x" "s h e" "d d d"}.task{grid-template-columns:48px minmax(0,1fr) 60px;}.task .ic{width:48px;height:48px}.task .st{grid-column:2;grid-row:2;font-size:18px}.task .chk{grid-row:1/3;grid-column:3}}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 60px;grid-template-areas:"nm nm x" "s h e" "p p p" "d d d"}.task{grid-template-columns:48px minmax(0,1fr) 60px;}.task .ic{width:48px;height:48px}.task .st,.task .hab{grid-column:2;grid-row:2;justify-self:start;font-size:18px}.task .chk{grid-row:1/3;grid-column:3}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--pink);color:#fff;font-weight:800;padding:12px 18px;border-radius:12px;box-shadow:0 0 20px rgba(255,46,154,.6);z-index:9;max-width:90vw}
 .fx{position:fixed;pointer-events:none;z-index:8;width:30px;height:30px;animation:fly 1.1s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(260deg) scale(.4);opacity:0}}
@@ -129,6 +135,7 @@ label.f{font-size:13px;color:var(--mute);font-weight:700;display:grid;gap:4px}
   <div class="who"><h1 id="title">Misiones</h1><p id="sub">Cargando…</p></div>
   <div class="wallet">
    <div class="coin" aria-live="polite"><svg viewBox="0 0 24 24"><path fill="#ffd21f" stroke="#fff6b0" stroke-width=".8" d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><div><span class="big" id="bal">0</span><small>estrellas</small></div></div>
+   <div class="coin fire" id="racha" hidden title="Días seguidos haciendo todos los hábitos"><svg viewBox="0 0 24 24"><path fill="#ff9b3d" stroke="#ffd9a8" stroke-width=".8" d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg><div><span class="big" id="rachaN">0</span><small>días de racha</small></div></div>
    <button class="ibtn" id="padres">Zona padres</button>
   </div>
  </div>
@@ -140,7 +147,7 @@ label.f{font-size:13px;color:var(--mute);font-weight:700;display:grid;gap:4px}
  <section class="card" id="calbox" aria-label="Calendario">
   <div class="cal-h"><button id="prev" aria-label="Mes anterior">‹</button><h2 id="mes"></h2><button id="next" aria-label="Mes siguiente">›</button></div>
   <div class="grid" id="cal"></div>
-  <p class="legend">El día de hoy tiene borde azul. Bajo cada día ves las estrellas ganadas; el fondo dorado es un día perfecto con todas las misiones hechas.</p>
+  <p class="legend">El día de hoy tiene borde azul. Bajo cada día ves las estrellas ganadas; el fondo dorado es un día perfecto con todas las misiones hechas. Los hábitos no dan estrellas, pero cada día que los haces todos sube tu racha.</p>
  </section>
  <section aria-label="Misiones">
   <div class="slots" id="slots"></div>
@@ -174,6 +181,7 @@ const ICONS={
  balon:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8l4 3-1.5 4.5h-5L8 11z'
 };
 const ICN={cama:'Cama',dientes:'Dientes',ropa:'Ropa',comida:'Comida',mochila:'Mochila',libro:'Libro',lapiz:'Deberes',juguetes:'Juguetes',ducha:'Ducha',luna:'Dormir',mesa:'Mesa',coche:'Coche',balon:'Deporte'};
+const FIRE='<svg viewBox="0 0 24 24"><path fill="#ff9b3d" stroke="#ffd9a8" stroke-width=".8" d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>';
 const STAR='<svg viewBox="0 0 24 24"><path fill="#ffd21f" d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg>';
 const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="#0b0f2a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[k]||ICONS.coche}"/></svg>`;
@@ -182,32 +190,32 @@ const DOW=['L','M','X','J','V','S','D'];
 const LAB=['Lu','Ma','Mi','Ju','Vi','Sá','Do'];
 const WK=[0,1,2,3,4], ALL=[0,1,2,3,4,5,6];
 const HW={tarde:'15:00',noche:'20:30'},HF={tarde:'14:00',noche:'20:30'};
-const DEF={nombre:'',bonus:2,porNivel:25,horasDia:[HW,HW,HW,HW,HW,HF,HF],
+const DEF={nombre:'',bonus:2,porNivel:25,sorpresa:20,horasDia:[HW,HW,HW,HW,HW,HF,HF],
  tasks:[
-  {id:'a1',n:'Levantarse a la primera con el despertador',s:'manana',e:1,i:'cama',h:'07:30',d:WK},
-  {id:'a2',n:'Hacer la cama y abrir la ventana',s:'manana',e:1,i:'cama',h:'07:45',d:ALL},
-  {id:'a3',n:'Desayunar y dejar el plato en el lavavajillas',s:'manana',e:1,i:'comida',h:'08:00',d:WK},
-  {id:'a4',n:'Aseo completo: dientes, desodorante y pelo',s:'manana',e:1,i:'dientes',h:'08:10',d:WK},
-  {id:'a5',n:'Ordenar la habitación a fondo',s:'manana',e:3,i:'juguetes',h:'11:00',d:[5]},
-  {id:'a6',n:'Ayudar en la limpieza de casa (aspirar o baño)',s:'manana',e:4,i:'mesa',h:'12:00',d:[5]},
-  {id:'a7',n:'Poner una lavadora y tender la ropa',s:'manana',e:3,i:'ropa',h:'12:00',d:[6]},
-  {id:'b1',n:'Merendar y recoger lo que use',s:'tarde',e:1,i:'comida',h:'16:00',d:WK},
-  {id:'b2',n:'Deberes y estudio sin móvil (1 hora)',s:'tarde',e:4,i:'lapiz',h:'17:00',d:[0,1,2,3]},
-  {id:'b3',n:'Repasar la semana y organizar la agenda',s:'tarde',e:2,i:'lapiz',h:'17:00',d:[4]},
-  {id:'b4',n:'Leer 30 minutos',s:'tarde',e:2,i:'libro',h:'18:30',d:ALL},
-  {id:'b5',n:'Deporte o entrenamiento',s:'tarde',e:2,i:'balon',h:'18:00',d:[1,3]},
-  {id:'b6',n:'Sacar la basura y el reciclaje',s:'tarde',e:2,i:'juguetes',h:'19:30',d:[0,2,4]},
-  {id:'b7',n:'Cocinar algo con papá',s:'tarde',e:3,i:'comida',h:'19:00',d:[6]},
-  {id:'b8',n:'Preparar mochila y deberes para el lunes',s:'tarde',e:2,i:'mochila',h:'18:00',d:[6]},
-  {id:'c1',n:'Poner y recoger la mesa de la cena',s:'noche',e:2,i:'mesa',h:'21:00',d:ALL},
-  {id:'c2',n:'Ducha',s:'noche',e:1,i:'ducha',h:'21:30',d:ALL},
-  {id:'c3',n:'Mochila y ropa listas para mañana',s:'noche',e:2,i:'mochila',h:'21:45',d:[0,1,2,3]},
-  {id:'c4',n:'Dejar el móvil cargando fuera del cuarto',s:'noche',e:2,i:'luna',h:'22:00',d:[0,1,2,3,6]},
-  {id:'c5',n:'Dejar el móvil cargando fuera del cuarto',s:'noche',e:2,i:'luna',h:'23:00',d:[4,5]},
-  {id:'c6',n:'Dientes y a la cama a su hora',s:'noche',e:1,i:'dientes',h:'22:30',d:ALL}],
+  {id:'a1',n:'Levantarse a la primera con el despertador',s:'manana',e:1,p:'Empezar sin prisas te deja tiempo para desayunar y llegar tranquilo.',i:'cama',h:'07:30',d:WK},
+  {id:'a2',n:'Hacer la cama y abrir la ventana',s:'manana',e:0,p:'Ventilar renueva el aire y un cuarto ordenado ayuda a pensar con claridad.',i:'cama',h:'07:45',d:ALL},
+  {id:'a3',n:'Desayunar y dejar el plato en el lavavajillas',s:'manana',e:1,p:'Desayunar te da energía para concentrarte, y recoger ayuda a toda la familia.',i:'comida',h:'08:00',d:WK},
+  {id:'a4',n:'Aseo completo: dientes, desodorante y pelo',s:'manana',e:0,p:'Cuidar tu higiene evita caries y malos olores, y te hace sentir bien contigo.',i:'dientes',h:'08:10',d:WK},
+  {id:'a5',n:'Ordenar la habitación a fondo',s:'manana',e:3,p:'Encontrar tus cosas a la primera te ahorra tiempo y agobios.',i:'juguetes',h:'11:00',d:[5]},
+  {id:'a6',n:'Ayudar en la limpieza de casa (aspirar o baño)',s:'manana',e:4,p:'La casa es de todos: si la cuidamos entre todos, queda más tiempo libre.',i:'mesa',h:'12:00',d:[5]},
+  {id:'a7',n:'Poner una lavadora y tender la ropa',s:'manana',e:3,p:'Saber cuidar tu ropa es algo que vas a usar toda la vida.',i:'ropa',h:'12:00',d:[6]},
+  {id:'b1',n:'Merendar y recoger lo que use',s:'tarde',e:1,p:'Recargar energía te ayuda a estudiar mejor por la tarde.',i:'comida',h:'16:00',d:WK},
+  {id:'b2',n:'Deberes y estudio sin móvil (1 hora)',s:'tarde',e:4,p:'Sin distracciones aprendes más en menos tiempo y te queda más rato libre.',i:'lapiz',h:'17:00',d:[0,1,2,3]},
+  {id:'b3',n:'Repasar la semana y organizar la agenda',s:'tarde',e:2,p:'Organizarte evita sustos de última hora con exámenes y trabajos.',i:'lapiz',h:'17:00',d:[4]},
+  {id:'b4',n:'Leer 30 minutos',s:'tarde',e:2,p:'Leer mejora tu vocabulario y tu concentración, y te lleva a otros mundos.',i:'libro',h:'18:30',d:ALL},
+  {id:'b5',n:'Deporte o entrenamiento',s:'tarde',e:2,p:'Moverte fortalece el corazón y los músculos, y mejora el sueño y el humor.',i:'balon',h:'18:00',d:[1,3]},
+  {id:'b6',n:'Sacar la basura y el reciclaje',s:'tarde',e:2,p:'Reciclar cuida el planeta y mantiene la casa limpia y sin olores.',i:'juguetes',h:'19:30',d:[0,2,4]},
+  {id:'b7',n:'Cocinar algo con papá',s:'tarde',e:3,p:'Cocinar es una habilidad para toda la vida y un buen rato en compañía.',i:'comida',h:'19:00',d:[6]},
+  {id:'b8',n:'Preparar mochila y deberes para el lunes',s:'tarde',e:2,p:'Empezar la semana con todo listo evita olvidos y prisas.',i:'mochila',h:'18:00',d:[6]},
+  {id:'c1',n:'Poner y recoger la mesa de la cena',s:'noche',e:2,p:'En casa somos un equipo: colaborar hace que todo sea más fácil.',i:'mesa',h:'21:00',d:ALL},
+  {id:'c2',n:'Ducha',s:'noche',e:0,p:'La ducha te limpia, te relaja y te ayuda a dormir mejor.',i:'ducha',h:'21:30',d:ALL},
+  {id:'c3',n:'Mochila y ropa listas para mañana',s:'noche',e:2,p:'Por la mañana todo va más rápido y no se te olvida nada.',i:'mochila',h:'21:45',d:[0,1,2,3]},
+  {id:'c4',n:'Dejar el móvil cargando fuera del cuarto',s:'noche',e:2,p:'Sin pantallas en el cuarto te duermes antes y descansas mejor.',i:'luna',h:'22:00',d:[0,1,2,3,6]},
+  {id:'c5',n:'Dejar el móvil cargando fuera del cuarto',s:'noche',e:2,p:'Sin pantallas en el cuarto te duermes antes y descansas mejor.',i:'luna',h:'23:00',d:[4,5]},
+  {id:'c6',n:'Dientes y a la cama a su hora',s:'noche',e:0,p:'Lavarte los dientes evita caries y mal aliento; dormir bien te da energía y memoria.',i:'dientes',h:'22:30',d:ALL}],
  premios:[{id:'p1',n:'1 hora extra de videojuego',c:15},{id:'p2',n:'Elegir la cena del viernes',c:20},{id:'p3',n:'Acostarse 1 hora más tarde el sábado',c:30},{id:'p4',n:'Tarde de cine con amigos',c:60},{id:'p5',n:'Tarjeta regalo de 10 € para su juego',c:100}]};
 const hm=v=>{const[a,b]=String(v||'0:0').split(':').map(Number);return(a||0)*60+(b||0)};
-function fix(c){c={...clone(DEF),...c};if(!Array.isArray(c.horasDia)||c.horasDia.length!==7){const o=c.horas;c.horasDia=o?Array(7).fill(0).map(()=>({tarde:pad(o.tarde)+':00',noche:pad(o.noche)+':00'})):clone(DEF.horasDia)}delete c.horas;return c}
+function fix(c){c={...clone(DEF),...c};if(!Array.isArray(c.horasDia)||c.horasDia.length!==7){const o=c.horas;c.horasDia=o?Array(7).fill(0).map(()=>({tarde:pad(o.tarde)+':00',noche:pad(o.noche)+':00'})):clone(DEF.horasDia)}delete c.horas;c.tasks.forEach(t=>{if(t.p==null){const o=DEF.tasks.find(x=>x.id===t.id);t.p=o?o.p:''}});return c}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -226,7 +234,9 @@ const slotNow=()=>{const d=new Date(),m=d.getHours()*60+d.getMinutes(),H=cfg.hor
 let slot=slotNow(),slotPinned=false;
 const isParent=()=>Date.now()<parentUntil;
 const tasksFor=(k,s)=>cfg.tasks.filter(t=>t.s===s&&(t.d||ALL).includes(wd(parse(k)))).sort((a,b)=>hm(a.h||'99:99')-hm(b.h||'99:99'));
-const dayStars=k=>{const d=days[k];if(!d)return 0;return Object.values(d.done||{}).reduce((a,b)=>a+b,0)+Object.values(d.bonus||{}).reduce((a,b)=>a+b,0)};
+const dayStars=k=>{const d=days[k];if(!d)return 0;const dn=d.done||{};return Object.values(dn).reduce((a,b)=>a+b,0)+Object.values(d.bonus||{}).reduce((a,b)=>a+b,0)+Object.entries(d.roll||{}).reduce((a,[id,v])=>a+(dn[id]!=null?+v||0:0),0)};
+const isHab=t=>!(+t.e);
+function streak(){const k0=today(),d=new Date();let n=0;if(!cfg.tasks.some(isHab))return null;for(let i=0;i<730;i++){const k=key(d),hs=SL.flatMap(s=>tasksFor(k,s.k)).filter(isHab);if(hs.length){if(hs.every(t=>days[k]?.done?.[t.id]!=null))n++;else if(k!==k0)break}d.setDate(d.getDate()-1)}return n}
 const earned=()=>Object.keys(days).reduce((a,k)=>a+dayStars(k),0);
 const spent=()=>canjes.reduce((a,c)=>a+(+c.c||0),0);
 const perfect=k=>{const all=SL.flatMap(s=>tasksFor(k,s.k));const d=days[k]?.done||{};return all.length>0&&all.every(t=>d[t.id]!=null)};
@@ -251,6 +261,7 @@ function render(){
  const e=earned(),per=cfg.porNivel||20,lv=Math.floor(e/per)+1;
  $('bal').textContent=Math.max(0,e-spent());
  $('lvl').textContent='Nivel '+lv;
+ const rs=streak();$('racha').hidden=rs==null;$('rachaN').textContent=rs??0;
  $('barfill').style.width=(e%per)/per*100+'%';
  $('passtxt').textContent=`${e%per} / ${per} para nivel ${lv+1}`;
  // calendar
@@ -273,7 +284,7 @@ function render(){
  $('hero').innerHTML=`<div><p>${esc(dayTxt)} · ${S.n} · ${esc(rango(sel,slot))}</p><h2>${sel===k?esc(S.g):'Misiones de '+S.n.toLowerCase()}</h2></div><div class="big">${got} / ${pot}★ <small style="font-size:15px">+${cfg.bonus} si completas todo</small></div>`;
  const ed=canEdit(sel);
  $('tasks').innerHTML=ts.length?ts.map(t=>{const ok=done[t.id]!=null;
-  return `<div class="task${ok?' done':''}"><div class="ic">${ico(t.i)}</div><div><h3>${esc(t.n)}</h3>${t.h?`<small class="hr">Antes de las ${esc(t.h)}</small>`:''}</div><div class="st">+${t.e} ${STAR}</div><button class="chk" data-t="${esc(t.id)}" aria-pressed="${ok}" aria-label="${ok?'Hecha':'Marcar como hecha'}: ${esc(t.n)}"${ed?'':' disabled'}>${TICK}</button></div>`}).join(''):'<div class="empty">No hay misiones en esta franja.</div>';
+  return `<div class="task${ok?' done':''}"><div class="ic">${ico(t.i)}</div><div><h3>${esc(t.n)}</h3>${t.p?`<span class="why"><b>Para qué:</b> ${esc(t.p)}</span>`:''}${t.h?`<small class="hr">Antes de las ${esc(t.h)}</small>`:''}</div>${isHab(t)?`<div class="hab">${FIRE}Hábito</div>`:`<div class="st">+${t.e} ${STAR}</div>`}<button class="chk" data-t="${esc(t.id)}" aria-pressed="${ok}" aria-label="${ok?'Hecha':'Marcar como hecha'}: ${esc(t.n)}"${ed?'':' disabled'}>${TICK}</button></div>`}).join(''):'<div class="empty">No hay misiones en esta franja.</div>';
  $('note').textContent=sel>k?'Este día aún no ha llegado. Las misiones se podrán marcar ese día.':sel<k&&!isParent()?'Días pasados: solo se pueden cambiar desde la Zona padres.':'';
  // shop
  const bal=e-spent();
@@ -289,9 +300,15 @@ function toggle(id,btn){
  const t=cfg.tasks.find(x=>x.id===id);if(!t)return;
  const d=clone(days[sel]||{});d.fecha=sel;d.done=d.done||{};d.bonus=d.bonus||{};
  if(d.done[id]!=null){delete d.done[id];delete d.bonus[t.s];beep(false)}
- else{d.done[id]=t.e;beep(true);burst(btn,Math.min(t.e,5));
+ else{d.done[id]=t.e;beep(true);d.roll=d.roll||{};
+  // premio sorpresa: se sortea una sola vez por misión y día (desmarcar y volver a marcar no repite el sorteo)
+  if(d.roll[id]==null)d.roll[id]=sel===today()&&Math.random()*100<(+cfg.sorpresa||0)?1+Math.floor(Math.random()*3):0;
+  const x=+d.roll[id]||0;
+  if(t.e||x)burst(btn,Math.min(t.e+x,6));
+  if(x)setTimeout(()=>banner(`¡Premio sorpresa! +${x}★`),200);
+  else if(t.p)toast(isHab(t)?`¡Hábito hecho! ${t.p}`:`¡Bien! ${t.p}`);
   const all=tasksFor(sel,t.s);
-  if(all.every(x=>d.done[x.id]!=null)){d.bonus[t.s]=cfg.bonus;setTimeout(()=>banner(`¡${SL.find(s=>s.k===t.s).n} completada! +${cfg.bonus}★`),300)}}
+  if(all.every(x=>d.done[x.id]!=null)){d.bonus[t.s]=cfg.bonus;setTimeout(()=>banner(`¡${SL.find(s=>s.k===t.s).n} completada! +${cfg.bonus}★`),x?1900:300)}}
  const before=Math.floor(earned()/(cfg.porNivel||20));
  days[sel]=d;put('dias/'+sel,d);render();
  if(Math.floor(earned()/(cfg.porNivel||20))>before)setTimeout(()=>banner(`¡Subes a nivel ${before+2}!`),1500);
@@ -310,14 +327,17 @@ const FR={manana:'Mañana',tarde:'Tarde',noche:'Noche'};
 function drawEd(){
  const opt=(o,v)=>Object.entries(o).map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${esc(n)}</option>`).join('');
  const H=draft.horasDia[edDay];
- const row=(t,i)=>`<div class="row" data-i="${i}"><input class="nm" data-f="n" value="${esc(t.n)}" aria-label="Nombre de la misión" placeholder="Nueva misión"><select data-f="s" aria-label="Franja">${opt(FR,t.s)}</select><input data-f="e" type="number" min="1" max="20" value="${t.e}" aria-label="Estrellas"><input data-f="h" type="time" value="${esc(t.h||'')}" aria-label="Antes de las"><button class="del" data-x="t${i}" aria-label="Borrar misión">×</button>
+ const row=(t,i)=>`<div class="row" data-i="${i}"><input class="nm" data-f="n" value="${esc(t.n)}" aria-label="Nombre de la misión" placeholder="Nueva misión"><select data-f="s" aria-label="Franja">${opt(FR,t.s)}</select><input data-f="e" type="number" min="0" max="20" value="${+t.e||0}" aria-label="Estrellas (0 = hábito sin estrellas)" title="0 = hábito sin estrellas"><input data-f="h" type="time" value="${esc(t.h||'')}" aria-label="Antes de las"><button class="del" data-x="t${i}" aria-label="Borrar misión">×</button>
+ <input data-f="p" value="${esc(t.p||'')}" aria-label="Para qué sirve" placeholder="Para qué sirve (se le muestra en la misión)">
  <div class="days"><select data-f="i" aria-label="Icono" style="width:auto;min-height:36px;padding:2px 6px">${opt(ICN,t.i)}</select><span class="dl">Se repite:</span>${DOW.map((x,j)=>`<button type="button" data-w="${i}-${j}" aria-pressed="${(t.d||ALL).includes(j)}">${x}</button>`).join('')}</div></div>`;
  const list=Object.keys(FR).map(s=>{const rows=draft.tasks.map((t,i)=>[t,i]).filter(([t])=>t.s===s&&(t.d||ALL).includes(edDay)).sort((a,b)=>hm(a[0].h||'99:99')-hm(b[0].h||'99:99'));
-  return `<div class="fr">${FR[s]} <small>${rows.length} misiones · ${rows.reduce((a,[t])=>a+(+t.e||0),0)}★</small></div>`+(rows.map(([t,i])=>row(t,i)).join('')||'<p class="note">Sin misiones.</p>')}).join('');
+  return `<div class="fr">${FR[s]} <small>${rows.length} misiones · ${rows.reduce((a,[t])=>a+(+t.e||0),0)}★${(n=>n?` · ${n} hábito${n>1?'s':''}`:'')(rows.filter(([t])=>isHab(t)).length)}</small></div>`+(rows.map(([t,i])=>row(t,i)).join('')||'<p class="note">Sin misiones.</p>')}).join('');
  $('ed').innerHTML=`<h2>Zona padres</h2>
  <div class="flds"><label class="f">Nombre<input id="e-nom" value="${esc(draft.nombre)}" placeholder="Opcional"></label>
  <label class="f">Bonus por franja completa<input id="e-bo" type="number" min="0" max="20" value="${draft.bonus}"></label>
- <label class="f">Estrellas por nivel<input id="e-pn" type="number" min="5" max="500" value="${draft.porNivel}"></label></div>
+ <label class="f">Estrellas por nivel<input id="e-pn" type="number" min="5" max="500" value="${draft.porNivel}"></label>
+ <label class="f">Premio sorpresa (% de veces)<input id="e-so" type="number" min="0" max="100" value="${+draft.sorpresa||0}"></label></div>
+ <p class="note">Cada misión lleva una frase de <b>para qué sirve</b>, que se ve junto a la misión. Si pones <b>0 estrellas</b>, la misión es un <b>hábito</b>: no da estrellas, pero suma a la racha de días seguidos. El <b>premio sorpresa</b> da de 1 a 3 estrellas extra de vez en cuando al completar una misión (0 para desactivarlo).</p>
  <div class="sec">Semana tipo</div>
  <p class="note" style="margin-top:4px">Elige un día para ver y cambiar su horario y sus misiones. La semana se repite cada semana.</p>
  <div class="wk">${LAB.map((x,j)=>`<button type="button" data-dd="${j}" aria-pressed="${j===edDay}">${x}<small>${draft.tasks.filter(t=>(t.d||ALL).includes(j)).length}</small></button>`).join('')}</div>
@@ -333,15 +353,15 @@ function drawEd(){
  <div class="acts"><button class="ibtn" id="edX">Cancelar</button><button class="ibtn pri" id="edOk">Guardar cambios</button></div>`;
 }
 const DN=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
-function readEd(){const E=$('ed');draft.nombre=$('e-nom').value.trim();draft.bonus=Math.max(0,+$('e-bo').value||0);draft.porNivel=Math.max(5,+$('e-pn').value||25);
+function readEd(){const E=$('ed');draft.nombre=$('e-nom').value.trim();draft.bonus=Math.max(0,+$('e-bo').value||0);draft.porNivel=Math.max(5,+$('e-pn').value||25);draft.sorpresa=Math.min(100,Math.max(0,+$('e-so').value||0));
  draft.horasDia[edDay]={tarde:$('e-ht').value||'15:00',noche:$('e-hn').value||'20:30'};
- E.querySelectorAll('.row').forEach(r=>{const t=draft.tasks[r.dataset.i];r.querySelectorAll('[data-f]').forEach(x=>{t[x.dataset.f]=x.dataset.f==='e'?Math.max(1,+x.value||1):x.value})});
+ E.querySelectorAll('.row').forEach(r=>{const t=draft.tasks[r.dataset.i];r.querySelectorAll('[data-f]').forEach(x=>{t[x.dataset.f]=x.dataset.f==='e'?Math.max(0,+x.value||0):x.value})});
  E.querySelectorAll('.prow').forEach(r=>{const p=draft.premios[r.dataset.p];p.n=r.querySelector('[data-f=n]').value;p.c=Math.max(1,+r.querySelector('[data-f=c]').value||1)})}
 $('ed').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
  if(b.id==='edX')return $('ed').close();
  readEd();
  if(b.id==='edOk'){draft.tasks=draft.tasks.filter(t=>t.n.trim()&&(t.d||[]).length);draft.premios=draft.premios.filter(p=>p.n.trim());cfg=draft;put('app/config',cfg);$('ed').close();slot=slotPinned?slot:slotNow();render();toast('Cambios guardados');return}
- if(b.id==='addT')draft.tasks.push({id:uid(),n:'',s:slot,e:1,i:'coche',h:'',d:[edDay]});
+ if(b.id==='addT')draft.tasks.push({id:uid(),n:'',s:slot,e:1,i:'coche',h:'',p:'',d:[edDay]});
  else if(b.id==='addP')draft.premios.push({id:uid(),n:'',c:10});
  else if(b.dataset.dd!=null){edDay=+b.dataset.dd;copyTo.clear()}
  else if(b.dataset.c!=null){const j=+b.dataset.c;copyTo.has(j)?copyTo.delete(j):copyTo.add(j)}
