@@ -6,6 +6,9 @@ App web para que los chavales recuerden y cumplan sus tareas diarias de mañana,
 
 - **Inicio**: las misiones del día por franja (mañana, tarde y noche), con hora límite opcional.
 - **Calendario**: historial de días y estrellas ganadas.
+- **Para qué sirve**: cada misión explica en una frase por qué es buena (por ejemplo, lavarse los dientes evita caries), para que no se haga solo por el premio.
+- **Hábitos y racha**: las misiones con 0 estrellas son hábitos. No dan estrellas, pero cada día que se hacen todos sube la racha de días seguidos.
+- **Premio sorpresa**: de vez en cuando, al completar una misión, caen de 1 a 3 estrellas extra. Los padres eligen con qué frecuencia (o lo desactivan).
 - **Tienda**: premios que se canjean con estrellas.
 - **Zona de padres**: protegida con una pregunta de multiplicar. Desde ahí se editan tareas, premios y horarios de la "semana tipo", se aprueban canjes y se corrigen días pasados.
 
