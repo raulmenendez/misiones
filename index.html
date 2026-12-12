@@ -66,8 +66,21 @@ main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;a
 .task .ic{width:56px;height:56px;border-radius:14px;background:#0a0e2b;border:2px solid var(--slot);display:grid;place-items:center;color:var(--slot)}
 .task .ic svg{width:32px;height:32px}
 .task .hr{color:var(--mute);font-weight:700;font-size:14px}
-.task .why{display:block;color:var(--mute);font-size:14px;font-weight:500;line-height:1.35;margin-top:2px}
-.task .why b{color:var(--slot);font-weight:800}
+.task .why{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;margin:8px 0 4px;padding:8px 10px;border-radius:12px;background:rgba(255,210,31,.1);border:2px solid rgba(255,210,31,.45);border-left-width:5px;color:var(--ink);font-size:15px;font-weight:700;line-height:1.35}
+.task .why svg{width:26px;height:26px;color:var(--gold);filter:drop-shadow(0 0 6px rgba(255,210,31,.7))}
+.task .why b{display:block;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.task.done .why{background:rgba(61,255,168,.12);border-color:rgba(61,255,168,.6)}
+.task.done .why svg,.task.done .why b{color:var(--ok)}
+.goal{position:fixed;inset:0;display:grid;place-items:center;z-index:10;background:rgba(5,7,25,.55);padding:20px;animation:gfade .25s ease-out}
+.goal>div{width:min(420px,100%);background:linear-gradient(160deg,#1d2670,#0b0f2a);border:3px solid var(--gold);border-radius:22px;padding:22px 20px 18px;text-align:center;box-shadow:0 0 40px rgba(255,210,31,.55),0 0 90px rgba(255,46,154,.35);animation:gpop .45s cubic-bezier(.2,1.4,.4,1)}
+.goal svg{width:64px;height:64px;color:var(--gold);filter:drop-shadow(0 0 14px rgba(255,210,31,.9))}
+.goal h2{font-size:clamp(26px,7vw,34px);color:var(--gold);text-shadow:0 0 16px rgba(255,46,154,.7);margin:6px 0 10px}
+.goal p{margin:0;font-size:18px;font-weight:700;line-height:1.4}
+.goal .gx{margin-top:12px;color:var(--ok);font-weight:800}
+.goal .gs{margin-top:10px;display:inline-block;background:var(--pink);color:#fff;font-weight:800;padding:6px 14px;border-radius:12px;box-shadow:0 0 16px rgba(255,46,154,.6)}
+.goal small{display:block;margin-top:12px;color:var(--mute);font-weight:700}
+@keyframes gfade{from{opacity:0}}
+@keyframes gpop{from{transform:scale(.6) rotate(-3deg);opacity:0}}
 .task .hab{display:flex;align-items:center;gap:4px;font-weight:800;font-size:13px;color:#ff9b3d;border:2px solid #ff9b3d;border-radius:10px;padding:2px 8px;white-space:nowrap}
 .task .hab svg{width:18px;height:18px}
 .coin.fire{border-color:#ff9b3d;box-shadow:0 0 18px rgba(255,155,61,.45)}.coin.fire .big{color:#ff9b3d}
@@ -182,6 +195,7 @@ const ICONS={
 };
 const ICN={cama:'Cama',dientes:'Dientes',ropa:'Ropa',comida:'Comida',mochila:'Mochila',libro:'Libro',lapiz:'Deberes',juguetes:'Juguetes',ducha:'Ducha',luna:'Dormir',mesa:'Mesa',coche:'Coche',balon:'Deporte'};
 const FIRE='<svg viewBox="0 0 24 24"><path fill="#ff9b3d" stroke="#ffd9a8" stroke-width=".8" d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>';
+const BULB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>';
 const STAR='<svg viewBox="0 0 24 24"><path fill="#ffd21f" d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg>';
 const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="#0b0f2a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[k]||ICONS.coche}"/></svg>`;
@@ -250,7 +264,12 @@ function toast(t){const el=document.createElement('div');el.className='toast';el
 let ac;
 function beep(up){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.connect(g);g.connect(ac.destination);const t=ac.currentTime;o.frequency.setValueAtTime(up?660:330,t);o.frequency.exponentialRampToValueAtTime(up?1320:220,t+.15);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.start(t);o.stop(t+.26)}catch(e){}}
 function burst(el,n){const r=el.getBoundingClientRect(),b=$('bal').getBoundingClientRect();for(let i=0;i<n;i++){const s=document.createElement('div');s.className='fx';s.innerHTML=STAR;s.style.left=r.left+r.width/2-15+'px';s.style.top=r.top+r.height/2-15+'px';s.style.setProperty('--dx',(b.left-r.left+(Math.random()*60-30))+'px');s.style.setProperty('--dy',(b.top-r.top+(Math.random()*40-20))+'px');s.style.animationDelay=i*70+'ms';document.body.append(s);setTimeout(()=>s.remove(),1400+i*70)}}
-function banner(t){const b=document.createElement('div');b.className='banner';b.innerHTML=`<div>${esc(t)}</div>`;document.body.append(b);setTimeout(()=>b.remove(),1700)}
+let goalT;
+function goal(t,x){document.querySelector('.goal')?.click();clearTimeout(goalT);const g=document.createElement('div');g.className='goal';g.setAttribute('role','status');
+ g.innerHTML=`<div>${BULB}<h2>¡Propósito cumplido!</h2><p>${esc(t.p)}</p><div class="gx">${isHab(t)?'Hábito hecho: tu racha sigue viva':`+${t.e}★ ganadas`}</div>${x?`<div class="gs">¡Premio sorpresa! +${x}★</div>`:''}<small>Toca para seguir</small></div>`;
+ const close=()=>{clearTimeout(goalT);if(!g.isConnected)return;g.remove();bq.forEach((m,i)=>setTimeout(()=>banner(m),i*1800));bq=[]};g.onclick=close;document.addEventListener('keydown',close,{once:true});document.body.append(g);goalT=setTimeout(close,4500)}
+let bq=[];
+function banner(t){if(document.querySelector('.goal'))return bq.push(t);const b=document.createElement('div');b.className='banner';b.innerHTML=`<div>${esc(t)}</div>`;document.body.append(b);setTimeout(()=>b.remove(),1700)}
 
 function render(){
  const k=today();
@@ -284,7 +303,7 @@ function render(){
  $('hero').innerHTML=`<div><p>${esc(dayTxt)} · ${S.n} · ${esc(rango(sel,slot))}</p><h2>${sel===k?esc(S.g):'Misiones de '+S.n.toLowerCase()}</h2></div><div class="big">${got} / ${pot}★ <small style="font-size:15px">+${cfg.bonus} si completas todo</small></div>`;
  const ed=canEdit(sel);
  $('tasks').innerHTML=ts.length?ts.map(t=>{const ok=done[t.id]!=null;
-  return `<div class="task${ok?' done':''}"><div class="ic">${ico(t.i)}</div><div><h3>${esc(t.n)}</h3>${t.p?`<span class="why"><b>Para qué:</b> ${esc(t.p)}</span>`:''}${t.h?`<small class="hr">Antes de las ${esc(t.h)}</small>`:''}</div>${isHab(t)?`<div class="hab">${FIRE}Hábito</div>`:`<div class="st">+${t.e} ${STAR}</div>`}<button class="chk" data-t="${esc(t.id)}" aria-pressed="${ok}" aria-label="${ok?'Hecha':'Marcar como hecha'}: ${esc(t.n)}"${ed?'':' disabled'}>${TICK}</button></div>`}).join(''):'<div class="empty">No hay misiones en esta franja.</div>';
+  return `<div class="task${ok?' done':''}"><div class="ic">${ico(t.i)}</div><div><h3>${esc(t.n)}</h3>${t.p?`<div class="why">${BULB}<span><b>${ok?'Propósito cumplido':'Para qué sirve'}</b>${esc(t.p)}</span></div>`:''}${t.h?`<small class="hr">Antes de las ${esc(t.h)}</small>`:''}</div>${isHab(t)?`<div class="hab">${FIRE}Hábito</div>`:`<div class="st">+${t.e} ${STAR}</div>`}<button class="chk" data-t="${esc(t.id)}" aria-pressed="${ok}" aria-label="${ok?'Hecha':'Marcar como hecha'}: ${esc(t.n)}"${ed?'':' disabled'}>${TICK}</button></div>`}).join(''):'<div class="empty">No hay misiones en esta franja.</div>';
  $('note').textContent=sel>k?'Este día aún no ha llegado. Las misiones se podrán marcar ese día.':sel<k&&!isParent()?'Días pasados: solo se pueden cambiar desde la Zona padres.':'';
  // shop
  const bal=e-spent();
@@ -305,10 +324,10 @@ function toggle(id,btn){
   if(d.roll[id]==null)d.roll[id]=sel===today()&&Math.random()*100<(+cfg.sorpresa||0)?1+Math.floor(Math.random()*3):0;
   const x=+d.roll[id]||0;
   if(t.e||x)burst(btn,Math.min(t.e+x,6));
-  if(x)setTimeout(()=>banner(`¡Premio sorpresa! +${x}★`),200);
-  else if(t.p)toast(isHab(t)?`¡Hábito hecho! ${t.p}`:`¡Bien! ${t.p}`);
+  if(t.p)setTimeout(()=>goal(t,x),350);
+  else if(x)setTimeout(()=>banner(`¡Premio sorpresa! +${x}★`),200);
   const all=tasksFor(sel,t.s);
-  if(all.every(x=>d.done[x.id]!=null)){d.bonus[t.s]=cfg.bonus;setTimeout(()=>banner(`¡${SL.find(s=>s.k===t.s).n} completada! +${cfg.bonus}★`),x?1900:300)}}
+  if(all.every(x=>d.done[x.id]!=null)){d.bonus[t.s]=cfg.bonus;setTimeout(()=>banner(`¡${SL.find(s=>s.k===t.s).n} completada! +${cfg.bonus}★`),t.p?600:x?1900:300)}}
  const before=Math.floor(earned()/(cfg.porNivel||20));
  days[sel]=d;put('dias/'+sel,d);render();
  if(Math.floor(earned()/(cfg.porNivel||20))>before)setTimeout(()=>banner(`¡Subes a nivel ${before+2}!`),1500);
