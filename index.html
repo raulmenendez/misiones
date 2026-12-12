@@ -207,11 +207,12 @@ const DOW=['L','M','X','J','V','S','D'];
 const LAB=['Lu','Ma','Mi','Ju','Vi','Sá','Do'];
 const WK=[0,1,2,3,4],NOMI=[0,1,3,4], ALL=[0,1,2,3,4,5,6];
 const HW={tarde:'17:00',noche:'20:30'},HF={tarde:'14:00',noche:'20:30'};
-const DEF={v:6,nombre:'',bonus:2,porNivel:25,sorpresa:20,horasDia:[HW,HW,HW,HW,HW,HF,HF],
+const DEF={v:7,nombre:'',bonus:2,porNivel:25,sorpresa:20,horasDia:[HW,HW,HW,HW,HW,HF,HF],
  tasks:[
   {id:'n1',n:'Vestirse',s:'manana',e:1,p:'Vestirte tú solo y a tiempo te da autonomía y te deja salir de casa sin prisas.',i:'ropa',h:'06:50',d:WK},
   {id:'n2',n:'Lavarse la cara',s:'manana',e:0,p:'El agua fresca te despeja, te quita el sueño y mantiene tu piel limpia.',i:'cara',h:'06:55',d:WK},
   {id:'n3',n:'Peinarse',s:'manana',e:0,p:'Ir arreglado te hace sentir bien contigo mismo antes de empezar el día.',i:'peine',h:'07:00',d:WK},
+  {id:'n4',n:'Salir por la puerta a su hora',s:'manana',e:0,p:'Ser puntual te ahorra carreras y nervios, y llegas al cole tranquilo y a tiempo.',i:'mochila',h:'07:05',d:WK},
   {id:'a2',n:'Hacer la cama y abrir la ventana',s:'manana',e:0,p:'Ventilar renueva el aire y un cuarto ordenado ayuda a pensar con claridad.',i:'cama',h:'10:00',d:[5,6]},
   {id:'a5',n:'Ordenar la habitación a fondo',s:'manana',e:3,p:'Encontrar tus cosas a la primera te ahorra tiempo y agobios.',i:'juguetes',h:'11:00',d:[5]},
   {id:'a6',n:'Ayudar en la limpieza de casa (aspirar o baño)',s:'manana',e:4,p:'La casa es de todos: si la cuidamos entre todos, queda más tiempo libre.',i:'mesa',h:'12:00',d:[5]},
@@ -260,7 +261,9 @@ function mig5(c){c.v=5;const D=id=>clone(DEF.tasks.find(x=>x.id===id));
  const k=c.tasks.findIndex(t=>t.id==='c3');if(k<0)c.tasks.push(D('c3'));else c.tasks[k]={...c.tasks[k],...D('c3'),e:c.tasks[k].e}}
 // v6: sale de casa a las 07:05, la rutina de mañana termina antes
 function mig6(c){c.v=6;for(const id of['n1','n2','n3','c3']){const t=c.tasks.find(x=>x.id===id),o=DEF.tasks.find(x=>x.id===id);if(t){t.h=o.h;t.p=o.p}}}
-function fix(c){const v0=c.v||0;c={...clone(DEF),...c};if(!Array.isArray(c.horasDia)||c.horasDia.length!==7){const o=c.horas;c.horasDia=o?Array(7).fill(0).map(()=>({tarde:pad(o.tarde)+':00',noche:pad(o.noche)+':00'})):clone(DEF.horasDia)}delete c.horas;if(v0<2)mig2(c);if(v0<3)mig3(c);if(v0<4)mig4(c);if(v0<5)mig5(c);if(v0<6)mig6(c);c.tasks.forEach(t=>{if(t.p==null){const o=DEF.tasks.find(x=>x.id===t.id);t.p=o?o.p:''}});return c}
+// v7: última misión de la mañana, salir de casa a las 7:05
+function mig7(c){c.v=7;if(!c.tasks.some(t=>t.id==='n4')){const i=c.tasks.findIndex(t=>t.id==='n3');c.tasks.splice(i<0?c.tasks.length:i+1,0,clone(DEF.tasks.find(x=>x.id==='n4')))}}
+function fix(c){const v0=c.v||0;c={...clone(DEF),...c};if(!Array.isArray(c.horasDia)||c.horasDia.length!==7){const o=c.horas;c.horasDia=o?Array(7).fill(0).map(()=>({tarde:pad(o.tarde)+':00',noche:pad(o.noche)+':00'})):clone(DEF.horasDia)}delete c.horas;if(v0<2)mig2(c);if(v0<3)mig3(c);if(v0<4)mig4(c);if(v0<5)mig5(c);if(v0<6)mig6(c);if(v0<7)mig7(c);c.tasks.forEach(t=>{if(t.p==null){const o=DEF.tasks.find(x=>x.id===t.id);t.p=o?o.p:''}});return c}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
