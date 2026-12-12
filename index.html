@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0f2a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Misiones">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Misiones</title>
 <meta name="claude:search" content="Tablero de misiones diarias para un chaval con estética de videojuego de arena neón. Muestra un calendario con el día actual marcado y las tareas de mañana, tarde o noche según la hora, cada una con un check de hecho y su valor en estrellas. Los padres configuran una semana tipo con horario y misiones distintas para cada día. Las estrellas suben de nivel un pase de temporada y se canjean en una tienda de premios que controlan los padres. Parecido a una lista de tareas gamificada o a un tablero de recompensas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -453,5 +461,6 @@ const tm=setTimeout(()=>{if(!live)$('sync').textContent='Sin conexión a la nube
 }catch(e){$('sync').textContent='Sin conexión a la nube: los cambios se guardan solo en este dispositivo.'}})();
 }
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
 </html>
